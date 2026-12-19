@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/.vite/
+backend/target/
+backend/.m2/
+.env
+frontend/.env
+backend/.env

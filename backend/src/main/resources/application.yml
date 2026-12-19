@@ -1,0 +1,37 @@
+server:
+  port: ${PORT:8081}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/profile_card?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: profile-card-connections
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.profilecard.kafka.ConnectionEvent
+        spring.json.trusted.packages: com.profilecard.kafka
+        spring.json.use.type.headers: false
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-key-which-must-be-at-least-32-bytes}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  kafka:
+    connection-topic: ${KAFKA_CONNECTION_TOPIC:profile-card-connection-events}
